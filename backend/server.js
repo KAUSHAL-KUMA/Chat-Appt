@@ -29,6 +29,19 @@ app.use('/api/users', userRoutes)
 // Error handler middleware (must be last)
 app.use(errorHandler)
 
+
+//diployment......
+
+if(process.env.NODE_ENV === "production");
+const dirPath = path.resolve();
+app.use(express.static("Frontend/dist"))
+app.get("#",(req,res)=>{
+  res.sendFile(path.resolve(dirPath,"Frontend","dist","index.html"));
+})
+
+//app.use(express.static(path.join))
+
+
 const port = process.env.PORT || 2020;
 
 app.listen(port, () => {
